@@ -552,3 +552,228 @@ export default function App() {
                     onChange={(e) => setNewPart({ ...newPart, name: e.target.value })}
                     placeholder="Parça adı"
                     className="flex-1 rounded-xl 
+                  className="flex-1 rounded-xl bg-neutral-800 px-3 py-2 text-sm"
+                />
+                <input
+                  type="number"
+                  min={1}
+                  value={newPart.qty}
+                  onChange={(e) => setNewPart({ ...newPart, qty: Number(e.target.value) || 1 })}
+                  className="w-20 rounded-xl bg-neutral-800 px-3 py-2 text-sm"
+                />
+                <button
+                  onClick={() => {
+                    if (!newPart.name.trim()) return;
+                    setState((prev) => ({
+                      ...prev,
+                      vehicleParts: [
+                        ...prev.vehicleParts,
+                        { id: `P-${Date.now()}`, ...newPart, name: newPart.name.trim() },
+                      ],
+                    }));
+                    setNewPart({ name: "", qty: 1, plate: "27 FGi 01" });
+                  }}
+                  className="rounded-xl bg-orange-500 text-neutral-950 font-bold px-3 text-sm"
+                >
+                  Ekle
+                </button>
+              </div>
+              <div className="space-y-2">
+                {state.vehicleParts.map((p) => (
+                  <div
+                    key={p.id}
+                    className="flex items-center justify-between rounded-xl bg-neutral-800/70 px-3.5 py-2.5 text-sm"
+                  >
+                    <div>
+                      <p className="font-medium">{p.name}</p>
+                      <p className="text-xs text-neutral-400">{p.plate}</p>
+                    </div>
+                    <span className="font-bold text-orange-400">{p.qty} adet</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {tab === "iletisim" && (
+        <div className="space-y-2.5">
+          {state.contacts.map((c) => (
+            <div
+              key={c.id}
+              className="rounded-2xl bg-neutral-900 border border-white/10 p-4 flex items-center justify-between"
+            >
+              <div>
+                <p className="font-bold">{c.company}</p>
+                <p className="text-xs text-neutral-400">{c.contact || "Yetkili"}</p>
+              </div>
+              {c.phone && (
+                <a
+                  href={`tel:${c.phone}`}
+                  className="rounded-xl bg-emerald-500/15 text-emerald-400 px-3 py-2 text-xs font-bold"
+                >
+                  {c.phone}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === "personel" && (
+        <div className="rounded-2xl bg-neutral-900 border border-white/10 p-4 space-y-4">
+          <h2 className="font-bold">Personel Yönetimi</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input
+              value={newStaff.name}
+              onChange={(e) => setNewStaff({ ...newStaff, name: e.target.value })}
+              placeholder="Ad Soyad"
+              className="rounded-xl bg-neutral-800 px-3 py-2 text-sm"
+            />
+            <input
+              value={newStaff.phone}
+              onChange={(e) => setNewStaff({ ...newStaff, phone: e.target.value })}
+              placeholder="Telefon"
+              className="rounded-xl bg-neutral-800 px-3 py-2 text-sm"
+            />
+            <input
+              value={newStaff.pin}
+              onChange={(e) => setNewStaff({ ...newStaff, pin: e.target.value })}
+              placeholder="Giriş PIN"
+              className="rounded-xl bg-neutral-800 px-3 py-2 text-sm"
+            />
+          </div>
+          <button
+            onClick={() => {
+              if (!newStaff.name.trim() || !newStaff.pin.trim()) return;
+              const id = `staff_${Date.now().toString().slice(-4)}`;
+              setState((prev) => ({
+                ...prev,
+                staff: [...prev.staff, { id, ...newStaff, name: newStaff.name.trim() }],
+              }));
+              setNewStaff({ name: "", phone: "", pin: "", role: "staff" });
+            }}
+            className="rounded-xl bg-orange-500 text-neutral-950 font-bold px-4 py-2 text-sm"
+          >
+            Personel Ekle
+          </button>
+          <div className="space-y-2">
+            {state.staff.map((s) => (
+              <div
+                key={s.id}
+                className="flex items-center justify-between rounded-xl bg-neutral-800/70 px-3.5 py-2.5 text-sm"
+              >
+                <div>
+                  <p className="font-medium">{s.name}</p>
+                  <p className="text-xs text-neutral-400">
+                    Kullanıcı: {s.id} · Rol: {s.role}
+                  </p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-neutral-500" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tab === "profil" && (
+        <div className="rounded-2xl bg-neutral-900 border border-white/10 p-5 space-y-2">
+          <h2 className="font-bold text-lg">{state.user.name}</h2>
+          <p className="text-sm text-neutral-400">Kullanıcı kodu: {state.user.id}</p>
+          <p className="text-sm text-neutral-400">Yetki: {state.user.role}</p>
+        </div>
+      )}
+    </main>
+
+    {showNewModal && (
+      <div className="fixed inset-0 z-30 bg-black/70 flex items-end sm:items-center justify-center p-4">
+        <form
+          onSubmit={handleCreateRecord}
+          className="w-full max-w-md rounded-3xl bg-neutral-900 border border-white/10 p-5 space-y-3"
+        >
+          <div className="flex items-center justify-between">
+            <h3 className="font-bold">Yeni Servis Kaydı</h3>
+            <button type="button" onClick={() => setShowNewModal(false)}>
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <input
+            list="fgi-companies"
+            required
+            value={form.company}
+            onChange={(e) => setForm({ ...form, company: e.target.value })}
+            placeholder="Firma adı"
+            className="w-full rounded-xl bg-neutral-800 px-3.5 py-2.5 text-sm"
+          />
+          <datalist id="fgi-companies">
+            {companies.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
+          <input
+            value={form.contact}
+            onChange={(e) => setForm({ ...form, contact: e.target.value })}
+            placeholder="Yetkili kişi"
+            className="w-full rounded-xl bg-neutral-800 px-3.5 py-2.5 text-sm"
+          />
+          <input
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            placeholder="Telefon (05...)"
+            className="w-full rounded-xl bg-neutral-800 px-3.5 py-2.5 text-sm"
+          />
+          <input
+            required
+            value={form.product}
+            onChange={(e) => setForm({ ...form, product: e.target.value })}
+            placeholder="Ürün / Sistem"
+            className="w-full rounded-xl bg-neutral-800 px-3.5 py-2.5 text-sm"
+          />
+          <select
+            value={form.type}
+            onChange={(e) => setForm({ ...form, type: e.target.value })}
+            className="w-full rounded-xl bg-neutral-800 px-3.5 py-2.5 text-sm"
+          >
+            <option value="servis">Servis Tutanağı</option>
+            <option value="servis-urun">Servise Alınan Ürün</option>
+            <option value="montaj">Montaj Bekleyen</option>
+          </select>
+          <textarea
+            value={form.notes}
+            onChange={(e) => setForm({ ...form, notes: e.target.value })}
+            placeholder="Arıza / işlem notu"
+            rows={2}
+            className="w-full rounded-xl bg-neutral-800 px-3.5 py-2.5 text-sm"
+          />
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-orange-500 text-neutral-950 font-bold py-3 text-sm"
+          >
+            Kaydet
+          </button>
+        </form>
+      </div>
+    )}
+
+    {showPwaModal && (
+      <div className="fixed inset-0 z-30 bg-black/70 flex items-center justify-center p-4">
+        <div className="w-full max-w-sm rounded-3xl bg-neutral-900 border border-white/10 p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="font-bold">Uygulamayı Telefona Ekle</h3>
+            <button onClick={() => setShowPwaModal(false)}>
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <p className="text-sm text-neutral-300">
+            Android (Chrome): Sağ üst <strong>⋮</strong> → <strong>Ana ekrana ekle</strong>.
+          </p>
+          <p className="text-sm text-neutral-300">
+            iPhone (Safari): Alt orta <strong>Paylaş</strong> → <strong>Ana Ekrana Ekle</strong>.
+          </p>
+        </div>
+      </div>
+    )}
+  </div>
+);
+}
