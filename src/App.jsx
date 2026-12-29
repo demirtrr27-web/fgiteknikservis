@@ -552,9 +552,9 @@ export default function App() {
                     onChange={(e) => setNewPart({ ...newPart, name: e.target.value })}
                     placeholder="Parça adı"
                     
-                    className="flex-1 rounded-xl bg-neutral-800 px-3 py-2 text-sm" />
+                    className="flex-1 rounded-xl bg-neutral-800 px-3 py-2 text-sm"/>
                 
-                <input
+                
                   type="number"
                   min={1}
                   value={newPart.qty}
