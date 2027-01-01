@@ -1179,6 +1179,18 @@ export default function App() {
                           }}
                           className="rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1 text-xs font-medium"
                           >
+                          <button
+                            onClick={()=>{
+                              setState((prev)=>({
+                                ...prev,
+                                staff:prev.staff.filter((u)=>u.id !==s.id),
+                                {));
+                            }}
+                              className="rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-sm text-red-600 hover:bg-red-100"
+                        >
+                            Sil
+                          </button>
+        
                           Şifre Değiştir
                         </button>
                       </div>
