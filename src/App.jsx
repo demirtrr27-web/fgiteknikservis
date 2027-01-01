@@ -1304,15 +1304,4 @@ export default function App() {
     </div>
   );
 }
-{zoomedImage && (
-  <div
-    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-    onClick={() => setZoomedImage(null)} >
-  
-    <img
-      src={zoomedImage}
-      alt="Büyük Görünüm"
-      className="max-h-full max-w-full rounded-lg"
-    />
-  </div>
-)}
+
