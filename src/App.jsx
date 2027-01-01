@@ -945,5 +945,10 @@ export default function App() {
                       onChange={(e) => setNewRegion({ ...newRegion, phone: e.target.value })}
                       placeholder="Telefon Numarası"
                       className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                    />
-                  </
+                    </div>
+    </div>
+  )}
+</div>
+);
+          
+                  
