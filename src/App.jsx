@@ -1123,64 +1123,71 @@ export default function App() {
                 )}
               </div>
 
-{state.staff.map((s) => {
-  const isUnlimited = s.durationMonths === "unlimited";
-  const durationLabel = isUnlimited
-    ? "Süresiz"
-    : `${s.durationMonths || 12} Ay`;
-  const createdLabel = s.createdAtLabel || s.startDate || "-";
-  const isVisible = !!visiblePasswords[s.id];
-
-  return (
-    <div key={s.id} className="py-3.5 space-y-2 text-sm border-b border-slate-200">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span className="font-bold text-slate-900">{s.name}</span>{" "}
-          <span className="text-xs text-slate-500">
-            ({s.username || s.id}) · {s.role === "admin" ? "Yönetici" : "Personel"}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => handleSetStaffPassword(s.id)}
-            className="px-2.5 py-1 text-xs rounded border border-slate-300"
-          >
-            Şifre Belirle
-          </button>
-          <button
-            type="button"
-            onClick={() => handleRemoveStaff(s.id)}
-            className="px-2.5 py-1 text-xs rounded bg-red-600 text-white"
-          >
-            Personeli Sil
-          </button>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-        <span>Kullanıcı Adı: <strong>{s.username || "-"}</strong></span>
-        <span>
-          Şifre: <strong>{isVisible ? (s.password || "-") : "••••••"}</strong>
-        </span>
-        <button
-          type="button"
-          onClick={() => togglePasswordVisibility(s.id)}
-          className="underline text-slate-700"
-        >
-          {isVisible ? "Gizle" : "Göster"}
-        </button>
-        {s.phone && <span>· {s.phone}</span>}
-      </div>
-
-      <div className="text-xs text-slate-500">
-        Kayıt: {createdLabel} · Süre: {durationLabel}
-        {isUnlimited && s.startDate ? "" : ` · Bitiş: ${addMonths(s.startDate, s.durationMonths || 12)}`}
-      </div>
-    </div>
-  );
-})}
-
+<div className="divide-y divide-slate-200 border-t border-slate-200">
+                {state.staff.map((s) => {
+                  const isUnlimited = s.durationMonths === "unlimited";
+                  const durationLabel = isUnlimited
+                    ? "Süresiz"
+                    : `${s.durationMonths || 12} Ay`;
+                  const createdLabel = s.createdAtLabel || s.startDate || "-";
+                  return (
+                    <div key={s.id} className="py-3.5 space-y-2 text-sm">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div>
+                          <span className="font-bold text-slate-900">{s.name}</span>{" "}
+                          <span className="text-xs text-slate-500">
+                            ({s.username || s.id} · {s.role === "admin" ? "Yönetici" : "Personel"})
+                          </span>
+                          {s.phone && (
+                            <span className="text-xs text-slate-500 ml-2">{s.phone}</span>
+                          )}
+                        </div>
+                        <div className="text-xs text-slate-500">
+                          Kayıt: {createdLabel} · Süre: {durationLabel}
+                          {!isUnlimited && s.startDate
+                            ? ` · Bitiş: ${addMonths(s.startDate, s.durationMonths || 12)}`
+                            : ""}
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <KeyRound className="w-4 h-4 text-slate-400" />
+                        <input
+                          type="password"
+                          value={resetPasswords[s.id] || ""}
+                          onChange={(e) =>
+                            setResetPasswords((prev) => ({ ...prev, [s.id]: e.target.value }))
+                          }
+                          placeholder="Yeni şifre"
+                          className="rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs w-44"
+                        />
+                        <button
+                          onClick={() => {
+                            const nextPass = (resetPasswords[s.id] || "").trim();
+                            if (!nextPass) return;
+                            setState((prev) => ({
+                              ...prev,
+                              staff: prev.staff.map((u) =>
+                                u.id === s.id ? { ...u, password: nextPass } : u
+                              ),
+                              user:
+                                prev.user?.id === s.id
+                                  ? { ...prev.user, password: nextPass }
+                                  : prev.user,
+                            }));
+                            setResetPasswords((prev) => ({ ...prev, [s.id]: "" }));
+                            setStaffFeedback(`${s.name} için şifre güncellendi.`);
+                          }}
+                          className="rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1 text-xs font-medium"
+                          >
+                          Şifre Değiştir
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           {tab === "profil" && (
             <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-5 max-w-2xl shadow-sm">
               <div className="space-y-3">
