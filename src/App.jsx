@@ -1123,28 +1123,56 @@ export default function App() {
                 )}
               </div>
 
-              {state.staff.map((s) => {
+{state.staff.map((s) => {
   const isUnlimited = s.durationMonths === "unlimited";
   const durationLabel = isUnlimited
     ? "Süresiz"
     : `${s.durationMonths || 12} Ay`;
   const createdLabel = s.createdAtLabel || s.startDate || "-";
+  const isVisible = !!visiblePasswords[s.id];
 
   return (
-    <div key={s.id} className="py-3.5 space-y-2 text-sm">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <div key={s.id} className="py-3.5 space-y-2 text-sm border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-bold text-slate-900">{s.name}</span>{" "}
           <span className="text-xs text-slate-500">
             ({s.username || s.id}) · {s.role === "admin" ? "Yönetici" : "Personel"}
           </span>
         </div>
-        {s.phone && (
-          <span className="text-xs text-slate-500 ml-2">
-            {s.phone}
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleSetStaffPassword(s.id)}
+            className="px-2.5 py-1 text-xs rounded border border-slate-300"
+          >
+            Şifre Belirle
+          </button>
+          <button
+            type="button"
+            onClick={() => handleRemoveStaff(s.id)}
+            className="px-2.5 py-1 text-xs rounded bg-red-600 text-white"
+          >
+            Personeli Sil
+          </button>
+        </div>
       </div>
+
+      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+        <span>Kullanıcı Adı: <strong>{s.username || "-"}</strong></span>
+        <span>
+          Şifre: <strong>{isVisible ? (s.password || "-") : "••••••"}</strong>
+        </span>
+        <button
+          type="button"
+          onClick={() => togglePasswordVisibility(s.id)}
+          className="underline text-slate-700"
+        >
+          {isVisible ? "Gizle" : "Göster"}
+        </button>
+        {s.phone && <span>· {s.phone}</span>}
+      </div>
+
       <div className="text-xs text-slate-500">
         Kayıt: {createdLabel} · Süre: {durationLabel}
         {isUnlimited && s.startDate ? "" : ` · Bitiş: ${addMonths(s.startDate, s.durationMonths || 12)}`}
