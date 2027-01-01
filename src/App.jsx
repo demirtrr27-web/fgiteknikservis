@@ -464,10 +464,12 @@ export default function App() {
       {r.notes && <div className="text-sm text-slate-600">{r.notes}</div>}
       {r.photo && (
         <img
-          src={r.photo}
-          alt={r.company}
-          className="w-48 max-w-full rounded-lg border border-slate-200 object-cover"
-        />
+          onClick={() => setZoomedImage(r.photo)}
+  src={r.photo}
+  alt={r.company}
+  className="w-48 max-w-full rounded-lg border border-slate-300 cursor-pointer"
+/>
+        
       )}
       <div className="text-xs text-slate-500 space-y-0.5 pt-1">
         <div>
@@ -1302,3 +1304,15 @@ export default function App() {
     </div>
   );
 }
+{zoomedImage && (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+    onClick={() => setZoomedImage(null)}
+  >
+    <img
+      src={zoomedImage}
+      alt="Büyük Görünüm"
+      className="max-h-full max-w-full rounded-lg"
+    />
+  </div>
+)}
