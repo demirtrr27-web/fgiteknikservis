@@ -71,10 +71,10 @@ const DEFAULT_STATE = {
     },
     {
       id: "staff_mustafa",
-      username: "mustafa",
+      username: "MUSTAFAİMRAK",
       name: "Mustafa İmrak",
       role: "staff",
-      password: "1111",
+      password: "123456",
       phone: "05000000000",
       startDate: formatDateInput(),
       createdAtLabel: nowStr(),
