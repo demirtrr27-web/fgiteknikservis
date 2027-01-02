@@ -1307,7 +1307,7 @@ export default function App() {
 {zoomedImage && (
   <div
     className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-    onClick={() => setZoomedImage(null)}
+    onClick={() => setZoomedImage(null)} >
   
     <img
       src={zoomedImage}
