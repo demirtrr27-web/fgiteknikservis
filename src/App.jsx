@@ -901,7 +901,7 @@ export default function App() {
                       >
                         <div className="flex items-center gap-3">
                           {p.photo && (
-                            <img
+                            <img onClick={() => setZoomedImage(p.photo)}
                               src={p.photo}
                               alt={p.name}
                               className="w-16 h-16 rounded-lg object-cover border border-slate-200"
